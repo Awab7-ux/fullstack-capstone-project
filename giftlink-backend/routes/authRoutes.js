@@ -129,6 +129,11 @@ router.put(
       }
 
       const db = await connectToDatabase();
+      const existingUser = await db.collection("users").findOne({ email: payload.email });
+      if (!existingUser) {
+        return res.status(404).json({ error: "User not found" });
+      }
+
       const user = {
         email: payload.email,
         firstName: req.body.firstName.trim(),
