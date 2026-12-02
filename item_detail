@@ -1,0 +1,2 @@
+$ curl -sS http://localhost:3060/api/gifts/1 
+{"_id":"6b1011ce7bfa24fa6de69537","id":"1","name":"Oak side table","category":"Living","condition":"Like New","posted_by":"alex@example.com","zipcode":"10001","date_added":1735689600,"age_days":180,"age_years":0.5,"description":"A sturdy oak side table with a small drawer.","image":"/images/gift-1.jpg","comments":[]}
