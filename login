@@ -1,2 +1,2 @@
-$ curl -sS -X POST http://localhost:3060/api/auth/login -H Content-Type:\ application/json -d \{\"email\":\"awab.demo@example.com\"\,\"password\":\"Test@12345\"\} 
-{"authtoken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImF3YWIuZGVtb0BleGFtcGxlLmNvbSIsImZpcnN0TmFtZSI6IkF3YWIiLCJsYXN0TmFtZSI6IkltYWQiLCJpYXQiOjE3OTYyMTU1NjQsImV4cCI6MTc5NjgyMDM2NH0.wUidy-zpAHAHpgkrapBSNkVsrfAGpmw_mfo9N1PiHu4","userName":"Awab Imad","userEmail":"awab.demo@example.com"}
+$ curl -sS -X POST http://localhost:3060/api/auth/login -H Content-Type:\ application/json -d \{\"email\":\"awab.final@example.com\"\,\"password\":\"Test@12345\"\} 
+{"authtoken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImF3YWIuZmluYWxAZXhhbXBsZS5jb20iLCJmaXJzdE5hbWUiOiJBd2FiIiwibGFzdE5hbWUiOiJJbWFkIiwiaWF0IjoxNzk2MjE3MDI1LCJleHAiOjE3OTY4MjE4MjV9.645L9X2g9X_plKIAMvDF11HtrXdk8QeNRd65_YqnRzA","userName":"Awab Imad","userEmail":"awab.final@example.com"}
