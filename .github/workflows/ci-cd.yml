@@ -1,0 +1,57 @@
+name: GiftLink CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test-backend:
+    name: Lint and test backend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: giftlink-backend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js 18
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Install backend dependencies
+        run: npm install
+      - name: Run backend lint when configured
+        run: npm run lint --if-present
+      - name: Run backend tests
+        run: npm test
+
+  build-frontend:
+    name: Build frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: giftlink-frontend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js 18
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Install frontend dependencies
+        run: npm install
+      - name: Build React application
+        run: npm run build
+
+  docker-build:
+    name: Build Docker images
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Build backend Docker image
+        run: docker build -t giftlink-backend ./giftlink-backend
+      - name: Build frontend Docker image
+        run: docker build -t giftlink-frontend ./giftlink-frontend
